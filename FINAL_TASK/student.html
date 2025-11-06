@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Info - SIT CS</title>
+  <link rel="stylesheet" href="index.css" />
+  <script src="student.js" defer></script>
+  <style>
+    body {
+      background-image: url('jpgv915-techi-025-l.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #2c3e50;
+      background-color: #f0f2f5;
+    }
+    header {
+      background: linear-gradient(to right, #2c3e50, #34495e);
+      padding: 40px 20px;
+      text-align: center;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      animation: fadeSlideDown 0.8s ease-in-out;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #00000033;
+    }
+    #welcome-message {
+      font-size: 18px;
+      margin-top: 10px;
+      color: #e0e0e0;
+      font-weight: 500;
+    }
+
+    #student-container {
+      padding: 50px 20px;
+      text-align: center;
+      overflow-x: auto;
+      animation: fadeSlideUp 1s ease-out both;
+    }
+
+    table {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    thead {
+      background-color: #2c3e50;
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 15px;
+      border-bottom: 1px solid #dcdfe4;
+    }
+
+    th {
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #f5f7fa;
+    }
+
+    tbody tr:hover {
+      background-color: #e6f7ff;
+      box-shadow: inset 0 0 6px #00aaff;
+      transform: scale(1.01);
+      transition: all 0.2s ease-in-out;
+    }
+
+    .student-box {
+      background-color: #ffffff;
+      padding: 20px;
+      margin: 0 auto 30px;
+      max-width: 1400px;
+      border-left: 5px solid #00aaff;
+      border-radius: 6px;
+      font-size: 18px;
+      color: #2c3e50;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      animation: fadeSlideUp 1.2s ease-out both;
+    }
+
+    .student-box h2 {
+      text-align: center;
+      margin: 0;
+    }
+
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeSlideDown {
+      0% {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Student Information Page</h1>
+    <p id="welcome-message">List of Registered Students:</p>
+  </header>
+
+  <div id="student-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Student No.</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Address</th>
+          <th>Branch</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td id="student1-name">Siddharth Pimpalkar</td>
+          <td>+91-9876543210</td>
+          <td>siddharth24@sitnagpur.ac.in</td>
+          <td>10/A, Green Park Society Near City Center Ahmedabad, Gujarat 380001 India</td>
+          <td>B.Tech - AI & Data Science</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Ananya Joshi</td>
+          <td>+91-9898123456</td>
+          <td>ananya.joshi24@sitnagpur.in</td>
+          <td>Opposite St. Mary's School 2nd Cross Street Kochi, Kerala 682001 India</td>
+          <td>B.Tech - AI & Data Science</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Rohan Deshmukh</td>
+          <td>+91-9834567890</td>
+          <td>rohan.deshmukh24@sitnagpur.in</td>
+          <td>4th Floor, 567, Nehru Place New Delhi 110019 India</td>
+          <td>B.Tech - Information Technology</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Meera Patil</td>
+          <td>+91-9944112233</td>
+          <td>meera.patil24@sitnagpur.in</td>
+          <td>Flat No. 101, Surya Apartments 123, MG Road Indore, Madhya Pradesh 452001 India </td>
+          <td>B.Tech - CSE (Cyber Security)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

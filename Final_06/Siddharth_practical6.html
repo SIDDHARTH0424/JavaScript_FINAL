@@ -1,0 +1,47 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Regex Lab Tasks</title>
+  <script>
+    //Mobile Number
+    let num = prompt("Enter a 10-digit mobile number:");
+    let mobileRegex = /^[6-9]\d{9}$/;
+    document.write("<h3>Mobile Number</h3>");
+    document.write(mobileRegex.test(num) ? "Valid Mobile Number: " + num + "<br>" : "Invalid Mobile Number<br>");
+
+    // Dates
+    let textWithDates = prompt("Enter text containing dates (DD/MM/YYYY):");
+    let dateRegex = /\d{2}\/\d{2}\/\d{4}/g;
+    let dates = textWithDates.match(dateRegex);
+    document.write("<h3>Dates</h3>");
+    document.write(dates ? "Dates Found: " + dates.join(", ") + "<br>" : "No Dates Found<br>");
+
+    //Strength Checker
+    let password = prompt("Enter a password:");
+    let passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    document.write("<h3>Password Strength Checker</h3>");
+    document.write(passwordRegex.test(password) ? "Strong Password<br>" : "Weak Password<br>");
+
+    //Duplicate Words
+    let dupText = prompt("Enter a sentence:");
+    let dupRegex = /\b(\w+)\s+\1\b/g;
+    let dups = [];
+    let match;
+    while ((match = dupRegex.exec(dupText)) !== null) {
+      dups.push(match[1]);
+    }
+    document.write("<h3>Duplicate Words</h3>");
+    document.write(dups.length ? "Duplicate Words: " + dups.join(", ") + "<br>" : "No Duplicate Words Found<br>");
+
+    //Hashtags
+    let tweet = prompt("Enter a tweet with hashtags:");
+    let hashRegex = /#[A-Za-z0-9_]+/g;
+    let hashtags = tweet.match(hashRegex);
+    document.write("<h3>Hashtags</h3>");
+    document.write(hashtags ? "Hashtags Found: " + hashtags.join(", ") + "<br>" : "No Hashtags Found<br>");
+  </script>
+</head>
+<body>
+</body>
+</html>

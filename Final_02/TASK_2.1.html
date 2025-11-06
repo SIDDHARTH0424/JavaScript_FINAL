@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+const generateGreeting = (name = "Guest", role = "Visitor", location = "Unknown") => 
+  `Hello ${name}! Your role is ${role} and you are currently in ${location}.`;
+console.log(generateGreeting("Alice", "Engineer", "New York"));
+
+console.log(generateGreeting("Bob", "Student"));
+
+console.log(generateGreeting("Charlie"));
+
+console.log(generateGreeting());
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

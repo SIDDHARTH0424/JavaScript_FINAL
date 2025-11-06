@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Emotion Detector & Game NPC Logic</title>
+    <script>
+        let score = parseInt(prompt('Enter sentiment score (-10 to +10):'));
+        let word = prompt('Enter keyword (tired, excited, confused) or leave empty:');
+        
+        if (score > 5) {
+            if (word === 'tired') {
+                document.writeln('Bot: You seem happy but tired!<br><br>');
+            } else if (word === 'excited') {
+                document.writeln('Bot: Wow, you are excited!<br><br>');
+            } else if (word === 'confused') {
+                document.writeln('Bot: You are happy but confused?<br><br>');
+            } else {
+                document.writeln('Bot: You seem happy!<br><br>');
+            }
+        } else if (score > 0) {
+            if (word === 'tired') {
+                document.writeln('Bot: You are okay but tired<br><br>');
+            } else if (word === 'excited') {
+                document.writeln('Bot: You are excited!<br><br>');
+            } else if (word === 'confused') {
+                document.writeln('Bot: You are confused but okay<br><br>');
+            } else {
+                document.writeln('Bot: You seem okay<br><br>');
+            }
+        } else if (score > -5) {
+            if (word === 'tired') {
+                document.writeln('Bot: You are tired and sad<br><br>');
+            } else if (word === 'excited') {
+                document.writeln('Bot: You are sad but excited? That is weird<br><br>');
+            } else if (word === 'confused') {
+                document.writeln('Bot: You are sad and confused<br><br>');
+            } else {
+                document.writeln('Bot: You seem sad<br><br>');
+            }
+        } else {
+            if (word === 'tired') {
+                document.writeln('Bot: You are very sad and tired. Are you okay?<br><br>');
+            } else if (word === 'excited') {
+                document.writeln('Bot: You are very sad but excited? This is strange<br><br>');
+            } else if (word === 'confused') {
+                document.writeln('Bot: You are very sad and confused. Do you need help?<br><br>');
+            } else {
+                document.writeln('Bot: You are very sad. Please talk to someone<br><br>');
+            }
+        }
+
+
+        let hp = parseInt(prompt('Enter player health (0-100):'));
+        let rep = parseInt(prompt('Enter player reputation (-50 to +50):'));
+        let item = prompt('Enter item (sword, magic ring, legendary) or leave empty:');
+
+        if (hp < 30) {
+            if (rep > 20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are hurt but I trust you! I will help you!<br><br>');
+                } else if (item === 'magic ring') {
+                    document.writeln('NPC: You are hurt but you seem good. I will help you.<br><br>');
+                } else {
+                    document.writeln('NPC: You are hurt but I trust you. Let me help you.<br><br>');
+                }
+            } else if (rep > 0) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are hurt and I do not know you, but that item is important. I will help you.<br><br>');
+                } else if (item === 'sword') {
+                    document.writeln('NPC: You are hurt but you have a sword. I will help you a little.<br><br>');
+                } else {
+                    document.writeln('NPC: You are hurt but I do not know you. I will help you a little.<br><br>');
+                }
+            } else if (rep > -20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are hurt and I do not like you, but that item is important. I will help you.<br><br>');
+                } else {
+                    document.writeln('NPC: You are hurt and I do not like you, but I will help you a little.<br><br>');
+                }
+            } else {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are hurt and I hate you, but that item is important. I will help you.<br><br>');
+                } else {
+                    document.writeln('NPC: You are hurt and I hate you, but I will help you a little.<br><br>');
+                }
+            }
+        } else if (hp < 70) {
+            if (rep > 20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are okay and I trust you! How can I help?<br><br>');
+                } else {
+                    document.writeln('NPC: You are okay and I trust you. What do you need?<br><br>');
+                }
+            } else if (rep > 0) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are okay and that item is important. I will help if needed.<br><br>');
+                } else {
+                    document.writeln('NPC: You are okay. I will help if needed.<br><br>');
+                }
+            } else if (rep > -20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are okay but I do not like you. I will help if important.<br><br>');
+                } else {
+                    document.writeln('NPC: You are okay but I do not like you. I will help if important.<br><br>');
+                }
+            } else {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are okay but I hate you. I will help if very important.<br><br>');
+                } else {
+                    document.writeln('NPC: You are okay but I hate you. I will help if very important.<br><br>');
+                }
+            }
+        } else {
+            if (rep > 20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are healthy and I trust you! How can I serve you?<br><br>');
+                } else {
+                    document.writeln('NPC: You are healthy and I trust you! What can I do?<br><br>');
+                }
+            } else if (rep > 0) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are healthy and that item is important. I am here to help.<br><br>');
+                } else {
+                    document.writeln('NPC: You are healthy. I am here to help if needed.<br><br>');
+                }
+            } else if (rep > -20) {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are healthy but I do not like you. I will help if needed.<br><br>');
+                } else {
+                    document.writeln('NPC: You are healthy but I do not like you. I will help if important.<br><br>');
+                }
+            } else {
+                if (item === 'legendary') {
+                    document.writeln('NPC: You are healthy but I hate you. I will help if very important.<br><br>');
+                } else {
+                    document.writeln('NPC: You are healthy but I hate you. I will help if very important.<br><br>');
+                }
+            }
+        }
+
+        if (item === '' && rep < -30) {
+            document.writeln('NPC: You have nothing and I do not trust you. Be careful.<br><br>');
+        } else if (item === '' && rep > 20) {
+            document.writeln('NPC: You have nothing but I trust you. Let me help you get items.<br><br>');
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

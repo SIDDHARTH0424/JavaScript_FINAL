@@ -1,0 +1,74 @@
+<html>
+<head>
+<title>Billing Calculator & User Registration</title>
+</head>
+<body>
+<h2>Billing Calculator</h2>
+<form id="billForm">
+  Item Name: <input id="itemName"><br>
+  Quantity: <input id="quantity"><br>
+  Price per item (₹): <input id="price"><br>
+  <input type="submit" value="Calculate">
+</form>
+<div id="result"></div>
+
+<hr>
+
+<h2>User Registration</h2>
+<form id="userForm">
+  Name: <input id="userName"><br>
+  Age: <input id="userAge"><br>
+  Email: <input id="userEmail"><br>
+  <input type="submit" value="Register">
+</form>
+<div id="userResult"></div>
+
+<script>
+const calculateTotal = ({item, qty=1, price}) => qty * price;
+
+document.getElementById('billForm').onsubmit = function(e) {
+  e.preventDefault();
+  const item = document.getElementById('itemName').value;
+  let qty = +document.getElementById('quantity').value;
+  const price = +document.getElementById('price').value;
+  if (!qty) qty = 1;
+  const total = calculateTotal({item, qty, price});
+  document.getElementById('result').textContent = 
+    `You ordered ${qty} ${item}(s) at ₹${price} each. Total: ₹${total}.`;
+}
+
+document.getElementById('userForm').onsubmit = function(e) {
+  e.preventDefault();
+  
+  const user = {
+    name: document.getElementById('userName').value.trim(),
+    age: document.getElementById('userAge').value.trim(),
+    email: document.getElementById('userEmail').value.trim()
+  };
+
+  const { name, age, email } = user;
+  const resultDiv = document.getElementById('userResult');
+
+  if (!name) {
+    resultDiv.textContent = "Error: Name cannot be empty.";
+    return;
+  }
+
+  const ageNum = Number(age);
+  if (isNaN(ageNum) || ageNum < 13 || ageNum > 120) {
+    resultDiv.textContent = "Error: Age must be a number between 13 and 120.";
+    return;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(email)) {
+    resultDiv.textContent = "Error: Invalid email format.";
+    return;
+  }
+
+  resultDiv.textContent = 
+    `Welcome, ${name} (Age: ${ageNum}). Your email ${email} has been registered successfully!`;
+}
+</script>
+</body>
+</html>

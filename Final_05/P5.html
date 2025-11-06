@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Practical 5 - Cart Total Calculator</title>
+</head>
+<body>
+<script>
+  document.write("<h2>Final Task Practical 5 - Cart Total Calculator</h2>");
+
+  var cart = [];
+  for (var i = 1; i <= 3; i++) {
+    var name = prompt("Item " + i + " name:");
+    var price = parseFloat(prompt("Item " + i + " price:"));
+    var qty = parseInt(prompt("Item " + i + " quantity:"), 10);
+    var category = prompt("Item " + i + " category (e.g., stationery/kitchen/electronics):");
+    cart.push({ id: i, name: name, price: price, qty: qty, category: category });
+  }
+
+  function toMoney(value) { return Number(value.toFixed(2)); }
+
+  var itemSubtotals = cart.map(function(item){ return item.price * item.qty; });
+
+  var discountedItemTotals = cart.map(function(item){
+    var subtotal = item.price * item.qty;
+    if (item.qty >= 3) {
+      subtotal = subtotal - subtotal * 0.05;
+    }
+    return subtotal;
+  });
+
+  var itemLevelDiscountTotal = itemSubtotals.reduce(function(sum, raw, idx){
+    return sum + (raw - discountedItemTotals[idx]);
+  }, 0);
+
+  var stationeryItems = cart.filter(function(item){ return item.category === "stationery"; });
+  var stationeryDiscountedTotal = stationeryItems.reduce(function(sum, item){
+    var raw = item.price * item.qty;
+    var discounted = item.qty >= 3 ? raw - raw * 0.05 : raw;
+    return sum + discounted;
+  }, 0);
+
+  var stationeryCategoryDiscount = 0;
+  if (stationeryDiscountedTotal > 200) {
+    stationeryCategoryDiscount = stationeryDiscountedTotal * 0.10;
+  }
+
+  var cartRawSubtotal = itemSubtotals.reduce(function(sum, v){ return sum + v; }, 0);
+  var finalTotal = cartRawSubtotal - itemLevelDiscountTotal - stationeryCategoryDiscount;
+
+  cart.forEach(function(item){
+    var raw = item.price * item.qty;
+    var hasItemDiscount = item.qty >= 3;
+    var line = "Item: " + item.name + " (x" + item.qty + ") = " + raw + (hasItemDiscount ? " -> discount applied" : "");
+    document.write(line + "<br>");
+  });
+
+  document.write("---------------------------------<br>");
+  document.write("Subtotal: " + toMoney(cartRawSubtotal) + "<br>");
+  document.write("Item Discounts: " + toMoney(itemLevelDiscountTotal) + "<br>");
+  document.write("Stationery Discount: " + toMoney(stationeryCategoryDiscount) + "<br>");
+  document.write("Final Total: " + toMoney(finalTotal) + "<br><br>");
+
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Practical 3 Part 3</title>
+</head>
+<body>
+
+  <h1>Practical 3 - Part 3</h1>
+
+  <h3>1. Email Validation</h3>
+  <p>Enter your email:</p>
+  <input type="text" id="email">
+  <button onclick="checkEmail()">Check</button>
+
+  <h3>2. Gender and Hobbies</h3>
+  <p>Select Gender:</p>
+  <input type="radio" name="gender" value="Male">Male
+  <input type="radio" name="gender" value="Female">Female
+  <input type="radio" name="gender" value="Other">Other
+
+  <p>Choose Hobbies:</p>
+  <input type="checkbox" name="hobby" value="Reading">Reading
+  <input type="checkbox" name="hobby" value="Gaming">Gaming
+  <input type="checkbox" name="hobby" value="Sports">Sports
+
+  <br><br>
+  <button onclick="showData()">Show</button>
+  <p id="output"></p>
+
+  <h3>3. Image Upload and Preview</h3>
+  <input type="file" id="fileInput"><br>
+  <img id="preview" width="200"><br>
+
+  <h3>4. Form with Query Parameters</h3>
+  <form action="display.html" method="GET">
+    Enter Name: <input type="text" name="name"><br><br>
+    Enter Marks: <input type="number" name="marks"><br><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function checkEmail() {
+      var email = document.getElementById("email").value;
+      if (email.includes("@") && email.includes(".")) {
+        alert("Email is valid");
+      } else {
+        alert("Invalid email");
+      }
+    }
+
+    function showData() {
+      var gender = document.querySelector('input[name="gender"]:checked');
+      var hobbies = document.querySelectorAll('input[name="hobby"]:checked');
+      var result = "";
+
+      if (gender) {
+        result += "Gender: " + gender.value + "<br>";
+      } else {
+        result += "Gender not selected<br>";
+      }
+
+      if (hobbies.length > 0) {
+        result += "Hobbies: ";
+        hobbies.forEach(function(h) {
+          result += h.value + " ";
+        });
+      } else {
+        result += "No hobbies selected";
+      }
+
+      document.getElementById("output").innerHTML = result;
+    }
+
+    document.getElementById("fileInput").addEventListener("change", function() {
+      var file = this.files[0];
+      if (file) {
+        document.getElementById("preview").src = URL.createObjectURL(file);
+      }
+    });
+  </script>
+
+</body>
+</html>

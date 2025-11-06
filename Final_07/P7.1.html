@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>My Task List</title>
+</head>
+<body>
+
+<h2>Task List</h2>
+
+
+<input id="taskInput" type="text" placeholder="Enter a task" onkeydown="if(event.key==='Enter'){addTask()}" />
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+var taskInput = document.getElementById('taskInput');
+var taskList = document.getElementById('taskList');
+
+function addTask(){
+  var text = taskInput.value.trim();
+  if(text === ''){ return; }
+
+  var li = document.createElement('li');
+  var span = document.createElement('span');
+  span.textContent = text;
+  
+  span.onclick = function(){
+    span.classList.toggle('done');
+  };
+
+  var editBtn = document.createElement('button');
+  editBtn.textContent = 'Edit';
+  editBtn.onclick = function(){ editTask(span); };
+
+  var delBtn = document.createElement('button');
+  delBtn.textContent = 'Delete';
+  delBtn.onclick = function(){ deleteTask(li); };
+
+  li.appendChild(span);
+  li.appendChild(editBtn);
+  li.appendChild(delBtn);
+  taskList.appendChild(li);
+  taskInput.value = '';
+  taskInput.focus();
+}
+
+function deleteTask(li){
+  if(li && li.parentNode){
+    li.parentNode.removeChild(li);
+  }
+}
+
+function editTask(span){
+  var current = span.textContent;
+  var updated = window.prompt('Edit task:', current);
+  if(updated !== null){
+    updated = updated.trim();
+    if(updated !== ''){
+      span.textContent = updated;
+    }
+  }
+}
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gym Admission Form</title>
+</head>
+<body>
+    <h1>Gym Admission Form</h1>
+
+    <form id="gymForm" name="gymForm">
+        <div>
+            <label>Full Name *</label>
+            <input type="text" id="fullName" name="fullName" required>
+            <div id="fullNameMsg"></div>
+        </div>
+
+        <div>
+            <label>Email *</label>
+            <input type="email" id="email" name="email" required>
+            <div id="emailMsg"></div>
+        </div>
+
+        <div>
+            <label>Age *</label>
+            <input type="number" id="age" name="age" required>
+            <div id="ageMsg"></div>
+        </div>
+
+        <div>
+            <label>Gender *</label>
+            <input type="radio" id="genderMale" name="gender" value="Male" required><label for="genderMale">Male</label>
+            <input type="radio" id="genderFemale" name="gender" value="Female"><label for="genderFemale">Female</label>
+            <input type="radio" id="genderOther" name="gender" value="Other"><label for="genderOther">Other</label>
+            <div id="genderMsg"></div>
+        </div>
+
+        <div>
+            <label>Membership *</label>
+            <select id="membershipType" name="membershipType" required>
+                <option value="">-- Select --</option>
+                <option value="Monthly">Monthly</option>
+                <option value="Quarterly">Quarterly</option>
+                <option value="Yearly">Yearly</option>
+            </select>
+            <div id="membershipMsg"></div>
+        </div>
+
+        <div>
+            <label>Password *</label>
+            <input type="password" id="password" name="password" required>
+            <div id="passwordMsg"></div>
+        </div>
+
+        <div>
+            <label>Confirm Password *</label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required>
+            <div id="confirmPasswordMsg"></div>
+        </div>
+
+        <div>
+            <label>Phone *</label>
+            <input type="text" id="phone" name="phone" required>
+            <div id="phoneMsg"></div>
+        </div>
+
+        <div>
+            <label>Date of Birth *</label>
+            <input type="date" id="dob" name="dob" required>
+            <div id="dobMsg"></div>
+        </div>
+
+        <div>
+            <label>Profile Photo *</label>
+            <input type="file" id="profilePhoto" name="profilePhoto" accept=".jpg,.jpeg,.png" required>
+            <div id="photoMsg"></div>
+        </div>
+
+        <div>
+            <input type="checkbox" id="terms" name="terms" required>
+            <label for="terms">Terms & Conditions *</label>
+            <div id="termsMsg"></div>
+        </div>
+
+        <button type="submit" id="submitBtn" disabled>Submit</button>
+        <button type="reset">Reset</button>
+        <div id="successMsg"></div>
+    </form>
+
+    <script>
+        const form = document.forms["gymForm"];
+
+        function msg(id, text) {
+            document.getElementById(id).textContent = text;
+        }
+
+        function validateName() {
+            const v = form.fullName.value.trim();
+            if (!v || v.length < 3) { msg("fullNameMsg", "Min 3 characters"); return false; }
+            if (!/^[A-Za-z\s]+$/.test(v)) { msg("fullNameMsg", "Letters only"); return false; }
+            msg("fullNameMsg", ""); return true;
+        }
+
+        function validateEmail() {
+            const v = form.email.value.trim();
+            if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg("emailMsg", "Invalid email"); return false; }
+            msg("emailMsg", ""); return true;
+        }
+
+        function validateAge() {
+            const v = parseInt(form.age.value);
+            if (!v || v < 18 || v > 60) { msg("ageMsg", "Must be 18-60"); return false; }
+            msg("ageMsg", ""); return true;
+        }
+
+        function validateGender() {
+            if (![...form.gender].some(r => r.checked)) { msg("genderMsg", "Select one"); return false; }
+            msg("genderMsg", ""); return true;
+        }
+
+        function validateMembership() {
+            if (!form.membershipType.value) { msg("membershipMsg", "Select option"); return false; }
+            msg("membershipMsg", ""); return true;
+        }
+
+        function validatePassword() {
+            const v = form.password.value;
+            if (!v || v.length < 8) { msg("passwordMsg", "Min 8 characters"); return false; }
+            if (!/[A-Z]/.test(v) || !/[a-z]/.test(v) || !/[0-9]/.test(v) || !/[!@#$%^&*]/.test(v)) {
+                msg("passwordMsg", "Need: uppercase, lowercase, number, special"); return false;
+            }
+            msg("passwordMsg", ""); return true;
+        }
+
+        function validateConfirmPassword() {
+            if (form.confirmPassword.value !== form.password.value) { msg("confirmPasswordMsg", "Not match"); return false; }
+            msg("confirmPasswordMsg", ""); return true;
+        }
+
+        function validatePhone() {
+            const v = form.phone.value.replace(/\D/g, '');
+            form.phone.value = v;
+            if (v.length !== 10) { msg("phoneMsg", "10 digits"); return false; }
+            msg("phoneMsg", ""); return true;
+        }
+
+        function validateDOB() {
+            if (new Date(form.dob.value) > new Date()) { msg("dobMsg", "Cannot be future"); return false; }
+            msg("dobMsg", ""); return true;
+        }
+
+        function validatePhoto() {
+            const f = form.profilePhoto.files[0];
+            if (!f) { msg("photoMsg", "Required"); return false; }
+            if (!/\.(jpg|jpeg|png)$/i.test(f.name)) { msg("photoMsg", "JPG/PNG only"); return false; }
+            if (f.size > 1048576) { msg("photoMsg", "Max 1MB"); return false; }
+            msg("photoMsg", ""); return true;
+        }
+
+        function validateTerms() {
+            if (!form.terms.checked) { msg("termsMsg", "Must accept"); return false; }
+            msg("termsMsg", ""); return true;
+        }
+
+        function checkAll() {
+            const valid = validateName() && validateEmail() && validateAge() && validateGender() &&
+                         validateMembership() && validatePassword() && validateConfirmPassword() &&
+                         validatePhone() && validateDOB() && validatePhoto() && validateTerms();
+            document.getElementById("submitBtn").disabled = !valid;
+            return valid;
+        }
+
+        form.fullName.addEventListener("input", checkAll);
+        form.email.addEventListener("input", checkAll);
+        form.age.addEventListener("input", checkAll);
+        [...form.gender].forEach(r => r.addEventListener("change", checkAll));
+        form.membershipType.addEventListener("change", checkAll);
+        form.password.addEventListener("input", checkAll);
+        form.confirmPassword.addEventListener("input", checkAll);
+        form.phone.addEventListener("input", validatePhone);
+        form.phone.addEventListener("blur", checkAll);
+        form.dob.addEventListener("change", checkAll);
+        form.profilePhoto.addEventListener("change", checkAll);
+        form.terms.addEventListener("change", checkAll);
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            if (checkAll()) {
+                msg("successMsg", "Form submitted successfully!");
+            }
+        });
+
+        form.addEventListener("reset", function() {
+            document.querySelectorAll("[id$='Msg']").forEach(d => d.textContent = "");
+            document.getElementById("submitBtn").disabled = true;
+        });
+
+        checkAll();
+    </script>
+</body>
+</html>

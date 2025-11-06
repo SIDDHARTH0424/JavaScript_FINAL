@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head><title>External JS</title></head>
+<body>
+    <p id="qwert">HELLLLLLLLLLOOOOOOOOOOOOOOOOO!!!!!</p>
+<button onclick="showMessage()">CHANGE</button>
+<script>
+    function showMessage(){
+                  document.getElementById("qwert").innerHTML = "Hello World!";
+            console.log("CLICKED");
+            var name=prompt("ENter your name: ");
+            alert("Your Name is "+name);
+            console.log("NAME: "+name);
+    }
+</script>
+</body>
+</html>

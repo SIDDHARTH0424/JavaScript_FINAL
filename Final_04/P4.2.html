@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P4.2 - Error Handling & Palindrome Tasks</title>
+</head>
+<body>
+  Number for reverse & number-palindrome: <input id="numInput" type="text" value="0">
+  <br>
+  String for word-palindrome: <input id="strInput" value="">
+  <br>
+  Number for square root: <input id="sqrtInput" type="text" value="0">
+  <br>
+  Number for prime check: <input id="primeInput" type="text" value="0">
+  <br>
+  <button id="runBtn">Run</button>
+  <pre id="output"></pre>
+
+  <script>
+    function reverseNumber(n){
+      if (typeof n !== 'number' || isNaN(n)) throw new Error('Invalid number input');
+      var sign = n < 0 ? -1 : 1;
+      var abs = Math.abs(n);
+      var rev = parseInt(abs.toString().split('').reverse().join(''));
+      return sign * rev;
+    }
+
+    function isNumberPalindrome(n){
+      return n === reverseNumber(n);
+    }
+
+    function isWordPalindrome(s){
+      if (typeof s !== 'string') throw new Error('Invalid string input');
+      var cleaned = s.toLowerCase().replace(/[^a-z0-9]/g, '');
+      var reversed = cleaned.split('').reverse().join('');
+      return cleaned.length > 0 && cleaned === reversed;
+    }
+
+    function safeSqrt(n){
+      if (typeof n !== 'number' || isNaN(n)) throw new Error('Invalid number input');
+      if (n < 0) throw new Error('Square root of negative not allowed');
+      return Math.sqrt(n);
+    }
+
+    const isPrime = (n) => {
+      if (typeof n !== 'number' || !Number.isInteger(n) || n < 2) {
+        throw new Error('Enter an integer >= 2');
+      }
+      if (n === 2) return true;
+      if (n % 2 === 0) return false;
+      var limit = Math.floor(Math.sqrt(n));
+      for (var i = 3; i <= limit; i += 2) {
+        if (n % i === 0) return false;
+      }
+      return true;
+    };
+
+    function run(){
+      var out = [];
+
+      try {
+        var n = parseFloat(document.getElementById('numInput').value);
+        var reversed = reverseNumber(n);
+        out.push('Reversed number: ' + reversed);
+        out.push('Is number palindrome: ' + isNumberPalindrome(n));
+      } catch (err) {
+        out.push('Number reverse/palindrome error: ' + err.message);
+      }
+
+      try {
+        var s = document.getElementById('strInput').value || '';
+        out.push('Is word palindrome: ' + isWordPalindrome(s));
+      } catch (err2) {
+        out.push('Word palindrome error: ' + err2.message);
+      }
+
+      try {
+        var sq = parseFloat(document.getElementById('sqrtInput').value);
+        out.push('Square root: ' + safeSqrt(sq));
+      } catch (err3) {
+        out.push('Sqrt error: ' + err3.message);
+      }
+
+      try {
+        var pn = parseFloat(document.getElementById('primeInput').value);
+        out.push('Is prime: ' + isPrime(pn));
+      } catch (err4) {
+        out.push('Prime check error: ' + err4.message);
+      }
+
+      document.getElementById('output').textContent = out.join('\n');
+    }
+
+    document.getElementById('runBtn').addEventListener('click', run);
+  </script>
+</body>
+</html>
+
+

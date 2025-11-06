@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>P5.1 Array Methods</title>
+  </head>
+<body>
+  Enter ages (comma separated): <input id="agesInput" value="0">
+  <br>
+  Age to push: <input id="pushInput" type="number" value="0">
+  <br>
+  <button id="runBtn">Run</button>
+  <pre id="output"></pre>
+
+  <script>
+    function run(){
+      var input = document.getElementById('agesInput').value || '';
+      var ages = input.split(',').map(function(s){ return parseInt(s.trim(), 10); }).filter(function(n){ return !isNaN(n); });
+      if (ages.length === 0) { ages = [18, 19, 20, 21]; }
+      var toPushStr = document.getElementById('pushInput').value || '';
+      var toPush = parseInt(toPushStr, 10);
+      if (isNaN(toPush)) { toPush = 22; }
+      var before = ages.slice();
+      ages.push(toPush);
+      var afterPush = ages.slice();
+      var removed = ages.pop();
+      var len = ages.length;
+      var doubles = ages.map(function(a){ return a * 2; });
+      var cubes = ages.map(function(a){ return a * a * a; });
+      var out = [];
+      out.push('Initial ages: [' + before.join(', ') + ']');
+      out.push('After push(' + toPush + '): [' + afterPush.join(', ') + ']');
+      out.push('After pop(): [' + ages.join(', ') + '] (removed ' + removed + ')');
+      out.push('Length of array: ' + len);
+      out.push('Double of each age: [' + doubles.join(', ') + ']');
+      out.push('Cube of each age: [' + cubes.join(', ') + ']');
+      document.getElementById('output').textContent = out.join('\n');
+    }
+    document.getElementById('runBtn').addEventListener('click', run);
+  </script>
+</body>
+</html>
+
+

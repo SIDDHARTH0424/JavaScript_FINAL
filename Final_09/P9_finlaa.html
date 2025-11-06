@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personal Dashboard</title>
+  <style>
+    body {font-family: Verdana; text-align:center; padding:24px;}
+    .light { background: #fff; color: #222; }
+    .dark { background: #222; color: #fff; }
+    #controls button, select { margin:6px; padding:7px 14px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <h2 id="welcome">Welcome!</h2>
+  <div id="controls">
+    <input type="text" id="nm" placeholder="Enter your name">
+    <button id="nmBtn">Save Name</button>
+    <button id="themeBtn">Switch Theme</button>
+    <select id="fntSz">
+      <option value="small">Small</option>
+      <option value="medium">Medium</option>
+      <option value="large">Large</option>
+    </select>
+    <button id="resetBtn">Reset</button>
+  </div>
+  <div id="visit"></div>
+  <div>
+    <h3>Feedback</h3>
+    <textarea id="fb" rows="4" cols="32" placeholder="Your feedback..."></textarea>
+  </div>
+  <script>
+    var theme = localStorage.getItem('theme') || 'light';
+    document.body.className = theme;
+    document.getElementById('themeBtn').onclick = function(){
+      var now = document.body.className;
+      var t = (now == 'light') ? 'dark' : 'light';
+      document.body.className = t;
+      localStorage.setItem('theme', t);
+    };
+    function showName() {
+      var n = localStorage.getItem('usernm');
+      if(n && n.length>0)
+        document.getElementById('welcome').innerText = 'Welcome, '+n+'!';
+      else
+        document.getElementById('welcome').innerText = 'Welcome!';
+    }
+    showName();
+    document.getElementById('nmBtn').onclick = function(){
+      var nm = document.getElementById('nm').value;
+      localStorage.setItem('usernm', nm);
+      showName();
+    };
+    document.getElementById('nm').value = localStorage.getItem('usernm')||'';
+    var fkey = 'fntSz';
+    var sizes = {small:'13px', medium:'17px', large:'22px'};
+    var val = localStorage.getItem(fkey)||'medium';
+    document.body.style.fontSize = sizes[val];
+    document.getElementById('fntSz').value = val;
+    document.getElementById('fntSz').onchange = function(){
+      var v = this.value;
+      localStorage.setItem(fkey, v);
+      document.body.style.fontSize = sizes[v];
+    };
+    var v = sessionStorage.getItem('vis')||0;
+    v = parseInt(v)+1;
+    sessionStorage.setItem('vis', v);
+    document.getElementById('visit').innerHTML = 'This tab refreshed '+v+' times.';
+    var fbkey = 'fb1';
+    var text = sessionStorage.getItem(fbkey)||'';
+    document.getElementById('fb').value = text;
+    document.getElementById('fb').oninput = function(){
+      sessionStorage.setItem(fbkey, this.value);
+    };
+    document.getElementById('resetBtn').onclick = function(){
+      localStorage.clear();
+      location.reload();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Programs - Practical 3</title>
+</head>
+<body>
+    <h1>JavaScript Programs - Practical 3</h1>
+
+    <div>
+        <h2>1. Number Checker (Positive/Negative/Zero)</h2>
+        <p>Enter a number to check if it's positive, negative, or zero:</p>
+        <button onclick="checkNumber()">Check Number</button>
+        <div id="numberResult" style="display: none;"></div>
+    </div>
+
+    <div>
+        <h2>2. Traffic Light Simulator</h2>
+        <p>Click a button to simulate traffic light:</p>
+        <div>
+            <div id="redLight">Red</div>
+            <div id="yellowLight">Yellow</div>
+            <div id="greenLight">Green</div>
+        </div>
+        <button onclick="simulateTrafficLight('red')">Red - Stop</button>
+        <button onclick="simulateTrafficLight('yellow')">Yellow - Wait</button>
+        <button onclick="simulateTrafficLight('green')">Green - Go</button>
+        <div id="trafficResult" style="display: none;"></div>
+    </div>
+
+    <div>
+        <h2>3. ATM Simulator</h2>
+        <div>
+            <div id="currentBalance">Current Balance: $1000.00</div>
+            <p>Select a transaction type:</p>
+            <button onclick="atmTransaction('withdraw')">Withdraw</button>
+            <button onclick="atmTransaction('deposit')">Deposit</button>
+            <button onclick="atmTransaction('balance')">Check Balance</button>
+            <div id="atmResult" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Global variable for ATM balance
+        let accountBalance = 1000.00;
+
+        // Task 1: Number Checker using if...else
+        function checkNumber() {
+            const number = parseFloat(prompt("Enter a number:"));
+            const resultDiv = document.getElementById('numberResult');
+            
+            if (isNaN(number)) {
+                resultDiv.innerHTML = "Invalid input! Please enter a valid number.";
+                resultDiv.style.display = 'block';
+                return;
+            }
+
+            let message;
+            if (number > 0) {
+                message = `The number ${number} is <strong>POSITIVE</strong>`;
+            } else if (number < 0) {
+                message = `The number ${number} is <strong>NEGATIVE</strong>`;
+            } else {
+                message = `The number ${number} is <strong>ZERO</strong>`;
+            }
+            
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+        }
+
+        // Task 2: Traffic Light Simulator using switch
+        function simulateTrafficLight(color) {
+            const resultDiv = document.getElementById('trafficResult');
+            
+            // Reset all lights
+            document.getElementById('redLight').classList.remove('active');
+            document.getElementById('yellowLight').classList.remove('active');
+            document.getElementById('greenLight').classList.remove('active');
+            
+            let message;
+            switch(color) {
+                case 'red':
+                    document.getElementById('redLight').classList.add('active');
+                    message = " RED LIGHT - STOP! Do not proceed.";
+                    break;
+                case 'yellow':
+                    document.getElementById('yellowLight').classList.add('active');
+                    message = " YELLOW LIGHT - WAIT! Prepare to stop or proceed with caution.";
+                    break;
+                case 'green':
+                    document.getElementById('greenLight').classList.add('active');
+                    message = " GREEN LIGHT - GO! You may proceed safely.";
+                    break;
+                default:
+                    message = "Invalid traffic light color!";
+            }
+            
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+        }
+
+        // Task 3: ATM Simulator
+        function atmTransaction(type) {
+            const resultDiv = document.getElementById('atmResult');
+            let message;
+            
+            switch(type) {
+                case 'withdraw':
+                    const withdrawAmount = parseFloat(prompt(`Enter amount to withdraw (Current balance: $${accountBalance.toFixed(2)}):`));
+                    
+                    if (isNaN(withdrawAmount) || withdrawAmount <= 0) {
+                        message = "Invalid amount! Please enter a positive number.";
+                    } else if (withdrawAmount > accountBalance) {
+                        message = `Insufficient funds! You tried to withdraw $${withdrawAmount.toFixed(2)} but only have $${accountBalance.toFixed(2)}.`;
+                    } else {
+                        accountBalance -= withdrawAmount;
+                        updateBalance();
+                        message = `Withdrawal successful! $${withdrawAmount.toFixed(2)} withdrawn. New balance: $${accountBalance.toFixed(2)}`;
+                    }
+                    break;
+                    
+                case 'deposit':
+                    const depositAmount = parseFloat(prompt(`Enter amount to deposit (Current balance: $${accountBalance.toFixed(2)}):`));
+                    
+                    if (isNaN(depositAmount) || depositAmount <= 0) {
+                        message = "Invalid amount! Please enter a positive number.";
+                    } else {
+                        accountBalance += depositAmount;
+                        updateBalance();
+                        message = `Deposit successful! $${depositAmount.toFixed(2)} deposited. New balance: $${accountBalance.toFixed(2)}`;
+                    }
+                    break;
+                    
+                case 'balance':
+                    message = `Current balance: $${accountBalance.toFixed(2)}`;
+                    break;
+                    
+                default:
+                    message = "Invalid transaction type! Please select withdraw, deposit, or balance.";
+            }
+            
+            resultDiv.innerHTML = message;
+            resultDiv.style.display = 'block';
+        }
+
+        // Helper function to update balance display
+        function updateBalance() {
+            document.getElementById('currentBalance').textContent = `Current Balance: $${accountBalance.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>

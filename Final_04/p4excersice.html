@@ -1,0 +1,96 @@
+<html>
+<head>
+<title>Exercise Page</title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Function Examples</title>
+</head>
+<body>
+  <h1>JavaScript Function Examples</h1>
+
+  <!-- Task 1: Function Declaration -->
+  <h2>1. Function Declaration</h2>
+  <input type="text" id="nameInput" placeholder="Enter your name">
+  <button onclick="greet(document.getElementById('nameInput').value)">Say Hello</button>
+  <p id="greetOutput"></p>
+
+  <!-- Task 2: Function Expression -->
+  <h2>2. Function Expression</h2>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number">
+  <button onclick="showSum()">Add Numbers</button>
+  <p id="sumOutput"></p>
+
+  <!-- Task 3: Arrow Function -->
+  <h2>3. Arrow Function</h2>
+  <input type="number" id="squareInput" placeholder="Enter a number">
+  <button onclick="showSquare()">Find Square</button>
+  <p id="squareOutput"></p>
+
+  <!-- Task 4: Function with Default Parameter -->
+  <h2>4. Function with Default Parameter</h2>
+  <input type="text" id="langName" placeholder="Enter your name">
+  <select id="langSelect">
+    <option value="English">English</option>
+    <option value="Spanish">Spanish</option>
+    <option value="French">French</option>
+    <option value="German">German</option>
+  </select>
+  <button onclick="showGreeting()">Greet in Language</button>
+  <p id="langOutput"></p>
+
+  <script>
+    // 1. Function Declaration
+    function greet(name) {
+      document.getElementById("greetOutput").textContent = "Hello, " + name + "!";
+    }
+
+    // 2. Function Expression
+    const sum = function(a, b) {
+      return a + b;
+    };
+
+    function showSum() {
+      const n1 = parseFloat(document.getElementById("num1").value);
+      const n2 = parseFloat(document.getElementById("num2").value);
+      document.getElementById("sumOutput").textContent = "Sum = " + sum(n1, n2);
+    }
+
+    // 3. Arrow Function
+    const square = (num) => num * num;
+
+    function showSquare() {
+      const n = parseFloat(document.getElementById("squareInput").value);
+      document.getElementById("squareOutput").textContent = "Square = " + square(n);
+    }
+
+    // 4. Function with Default Parameter
+    function greetInLanguage(name, language = "English") {
+      if (language === "English") {
+        return "Hello, " + name + "!";
+      } else if (language === "Spanish") {
+        return "Hola, " + name + "!";
+      } else if (language === "French") {
+        return "Bonjour, " + name + "!";
+      } else if (language === "German") {
+        return "Hallo, " + name + "!";
+      } else {
+        return "Hello, " + name + "! (Language not recognized)";
+      }
+    }
+
+    function showGreeting() {
+      const name = document.getElementById("langName").value;
+      const lang = document.getElementById("langSelect").value;
+      document.getElementById("langOutput").textContent = greetInLanguage(name, lang);
+    }
+  </script>
+</body>
+</html>

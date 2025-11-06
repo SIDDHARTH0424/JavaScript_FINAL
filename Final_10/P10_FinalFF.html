@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Result Analytics</title>
+  <style>
+    table { border-collapse: collapse; width: 70%; margin: 18px 0; }
+    th, td { border: 1px solid #999; padding: 6px 10px; }
+    .topper { background: #99ff99; }
+    #averages { margin-top: 8px; }
+    button { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h2>Student Result Analytics</h2>
+  <div id="student-table"></div>
+  <button onclick="showAvg()">Show Subject Averages</button>
+  <div id="averages"></div>
+
+  <script>
+    var students = [
+      {id:1, name:"Riya", subject:"Maths", marks:88, grade:"A"},
+      {id:2, name:"Aman", subject:"Science", marks:76, grade:"B"},
+      {id:3, name:"Sara", subject:"Maths", marks:95, grade:"A+"},
+      {id:4, name:"Vikas", subject:"Science", marks:62, grade:"C"},
+      {id:5, name:"John", subject:"Maths", marks:91, grade:"A+"}
+    ];
+
+    function showTable() {
+      var t = '<table><tr><th>ID</th><th>Name</th><th>Subject</th><th>Marks</th><th>Grade</th></tr>';
+      for(var i=0;i<students.length;i++){
+        var s = students[i];
+        var cls = s.marks > 90 ? 'topper' : '';
+        t += '<tr class="'+cls+'"><td>'+s.id+'</td><td>'+s.name+'</td><td>'+s.subject+'</td><td>'+s.marks+'</td><td>'+s.grade+'</td></tr>';
+      }
+      t += '</table>';
+      document.getElementById('student-table').innerHTML = t;
+    }
+    showTable();
+
+    function showAvg() {
+      var m = {}, html = '';
+      for(var i=0;i<students.length;i++){
+        var s = students[i];
+        if(!m[s.subject]) m[s.subject]=[];
+        m[s.subject].push(s.marks);
+      }
+      for(var k in m) {
+        var avg = m[k].reduce(function(a,b){return a+b},0)/m[k].length;
+        html += k+': '+avg.toFixed(2)+'<br>';
+      }
+      document.getElementById('averages').innerHTML = html;
+    }
+  </script>
+</body>
+</html>

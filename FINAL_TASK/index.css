@@ -1,0 +1,81 @@
+body {
+      background-image: url('diogo-nunes-CAnL45kRti0-unsplash.jpg');
+   background-color: #f0f2f5; 
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  color: #2c3e50; 
+}
+header {
+  width: 100%;
+  background: linear-gradient(to right, #2c3e50, #34495e); 
+  padding: 30px 40px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  text-align: center;
+  color: #ffffff;
+  animation: fadeSlideDown 0.8s ease-in-out;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.4em;
+  color: #ffffff;
+}
+.button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  background-color: #00aaff; 
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: 600;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease, transform 0.2s;
+}
+.button:hover {
+  background-color: #008ecc;
+  transform: scale(1.05);
+}
+.student-box {
+  width: 95%;
+  max-width: 1200px;
+  background-color: #ffffff; 
+  border-left: 6px solid #00aaff; 
+  padding: 30px 40px;
+  margin: 30px auto;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  animation: fadeSlideUp 1s ease-out;
+}
+.student-attribute {
+  flex: 1 1 45%;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.student-attribute strong {
+  color: #2c3e50;
+}
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

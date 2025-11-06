@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Grading System</title>
+</head>
+<body>
+    <h1>Grading System</h1>
+    
+    <label for="grade">Enter Grade:</label>
+    <input type="text" id="grade" placeholder="Enter grade">
+    
+    <button onclick="getGradeResult()">Get Result</button>
+    <button onclick="clearInput()">Clear</button>
+    
+    <div id="result"></div>
+
+    <script>
+        function getGradeResult() {
+            const gradeInput = document.getElementById('grade');
+            const resultDiv = document.getElementById('result');
+            const grade = gradeInput.value.toUpperCase();
+            
+            let result;
+            
+            switch(grade) {
+                case 'A+':
+                    result = 'Excellent! GPA: 4.0';
+                    break;
+                case 'A':
+                    result = 'Very Good! GPA: 3.7';
+                    break;
+                case 'B+':
+                    result = 'Good! GPA: 3.3';
+                    break;
+                case 'B':
+                    result = 'Satisfactory! GPA: 3.0';
+                    break;
+                case 'C+':
+                    result = 'Fair! GPA: 2.7';
+                    break;
+                case 'C':
+                    result = 'Below Average! GPA: 2.0';
+                    break;
+                case 'D':
+                    result = 'Poor! GPA: 1.0';
+                    break;
+                case 'F':
+                    result = 'Fail! GPA: 0.0';
+                    break;
+                default:
+                    result = 'Invalid grade! Please enter A+, A, B+, B, C+, C, D, or F';
+            }
+            
+            resultDiv.innerHTML = result;
+        }
+        
+        function clearInput() {
+            document.getElementById('grade').value = '';
+            document.getElementById('result').innerHTML = '';
+        }
+        
+        document.getElementById('grade').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                getGradeResult();
+            }
+        });
+    </script>
+</body>
+</html>

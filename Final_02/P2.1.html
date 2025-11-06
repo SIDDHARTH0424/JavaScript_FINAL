@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        const firsst="Siddharth";
+        const last="Pimpalkar";
+        console.log(`Hi!${firsst}    ${last}`);
+
+        const colors = ["Red", "Green", "Blue"];
+        const [first, second] = colors;
+        console.log(first); 
+        
+        const student = { id: 1, name: "Riya", branch: "CSE" };
+        const { name, branch } = student;
+        console.log(name); 
+        
+        function greet(user = "Guest") {
+        console.log(`Hello, ${user}!`);
+        }
+        greet("Ramesh"); 
+        greet(); 
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

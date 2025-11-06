@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions - Interactive</title>
+</head>
+<body>
+    <h1>JavaScript Functions - Interactive Testing</h1>
+    
+    <h2>Function Declaration</h2>
+    <input type="text" id="nameInput" placeholder="Enter a name" style="margin-right: 10px;">
+    <button onclick="testGreet()">Test Greet Function</button>
+    <div id="task1-result" style="margin-top: 10px; font-weight: bold;"></div>
+    
+    <hr style="margin: 30px 0;">
+    
+    <h2>Function Expression</h2>
+    <input type="number" id="num1Input" placeholder="First number" style="margin-right: 10px;">
+    <input type="number" id="num2Input" placeholder="Second number" style="margin-right: 10px;">
+    <button onclick="testAdd()">Test Add Function</button>
+    <div id="task2-result" style="margin-top: 10px; font-weight: bold;"></div>
+    
+    <hr style="margin: 30px 0;">
+    
+    <h2>Arrow Function</h2>
+    <input type="number" id="squareInput" placeholder="Enter a number" style="margin-right: 10px;">
+    <button onclick="testSquare()">Test Square Function</button>
+    <div id="task3-result" style="margin-top: 10px; font-weight: bold;"></div>
+    
+    <hr style="margin: 30px 0;">
+    
+    <h2>Function Declaration with Default Parameter</h2>
+    <input type="text" id="langNameInput" placeholder="Enter a name" style="margin-right: 10px;">
+    <select id="languageSelect" style="margin-right: 10px;">
+        <option value="English">English</option>
+        <option value="Spanish">Spanish</option>
+        <option value="French">French</option>
+        <option value="German">German</option>
+        <option value="Italian">Italian</option>
+        <option value="Portuguese">Portuguese</option>
+    </select>
+    <button onclick="testGreetInLanguage()">Test Greet in Language</button>
+    <div id="task4-result" style="margin-top: 10px; font-weight: bold;"></div>
+    
+    <hr style="margin: 30px 0;">
+    
+    <h2>Function Expression – Simple Math</h2>
+    <input type="number" id="celsiusInput" placeholder="Enter temperature in Celsius" style="margin-right: 10px;">
+    <button onclick="testCelsiusToFahrenheit()">Convert to Fahrenheit</button>
+    <div id="task5-result" style="margin-top: 10px; font-weight: bold;"></div>
+
+    <script>
+        // Task 1: Function Declaration
+        function greet(name) {
+            return `Hello, ${name}!`;
+        }
+
+        // Task 2: Function Expression
+        const add = function(num1, num2) {
+            return num1 + num2;
+        };
+
+        // Task 3: Arrow Function
+        const square = (num) => num * num;
+
+        // Task 4: Function with Default Parameter
+        function greetInLanguage(name, language = "English") {
+            const greetings = {
+                "English": "Hello",
+                "Spanish": "Hola",
+                "French": "Bonjour",
+                "German": "Hallo",
+                "Italian": "Ciao",
+                "Portuguese": "Olá"
+            };
+            
+            const greeting = greetings[language] || greetings["English"];
+            return `${greeting}, ${name}!`;
+        }
+
+        // Task 5: Function Expression - Celsius to Fahrenheit
+        const celsiusToFahrenheit = function(celsius) {
+            return (celsius * 9/5) + 32;
+        };
+
+        // Interactive test functions
+        function testGreet() {
+            const name = document.getElementById('nameInput').value;
+            if (name.trim() === '') {
+                document.getElementById('task1-result').textContent = 'Please enter a name!';
+                return;
+            }
+            const result = greet(name);
+            document.getElementById('task1-result').textContent = `Result: ${result}`;
+        }
+
+        function testAdd() {
+            const num1 = parseFloat(document.getElementById('num1Input').value);
+            const num2 = parseFloat(document.getElementById('num2Input').value);
+            if (isNaN(num1) || isNaN(num2)) {
+                document.getElementById('task2-result').textContent = 'Please enter valid numbers!';
+                return;
+            }
+            const result = add(num1, num2);
+            document.getElementById('task2-result').textContent = `Result: ${num1} + ${num2} = ${result}`;
+        }
+
+        function testSquare() {
+            const num = parseFloat(document.getElementById('squareInput').value);
+            if (isNaN(num)) {
+                document.getElementById('task3-result').textContent = 'Please enter a valid number!';
+                return;
+            }
+            const result = square(num);
+            document.getElementById('task3-result').textContent = `Result: ${num}² = ${result}`;
+        }
+
+        function testGreetInLanguage() {
+            const name = document.getElementById('langNameInput').value;
+            const language = document.getElementById('languageSelect').value;
+            if (name.trim() === '') {
+                document.getElementById('task4-result').textContent = 'Please enter a name!';
+                return;
+            }
+            const result = greetInLanguage(name, language);
+            document.getElementById('task4-result').textContent = `Result: ${result}`;
+        }
+
+        function testCelsiusToFahrenheit() {
+            const celsius = parseFloat(document.getElementById('celsiusInput').value);
+            if (isNaN(celsius)) {
+                document.getElementById('task5-result').textContent = 'Please enter a valid temperature!';
+                return;
+            }
+            const fahrenheit = celsiusToFahrenheit(celsius);
+            document.getElementById('task5-result').textContent = `Result: ${celsius}°C = ${fahrenheit.toFixed(2)}°F`;
+        }
+    </script>
+</body>
+</html>

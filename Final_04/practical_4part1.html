@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Tasks - Part 1</title>
+</head>
+<body>
+
+  <h1>Student Tasks - Part 1</h1>
+
+  <h2>1. Greater Number Finder</h2>
+  <input type="number" id="num1" placeholder="Enter first number">
+  <input type="number" id="num2" placeholder="Enter second number"><br><br>
+  <button onclick="findGreater()">Find Greater</button>
+  <p id="greaterResult"></p>
+
+  <h2>2. Factorial Calculator</h2>
+  <input type="number" id="factNum" placeholder="Enter a number"><br><br>
+  <button onclick="calculateFactorial()">Calculate Factorial</button>
+  <p id="factorialResult"></p>
+
+  <h2>3. Check for "JavaScript"</h2>
+  <input type="text" id="inputString" placeholder="Enter a sentence"><br><br>
+  <button onclick="checkJavaScript()">Check</button>
+  <p id="stringResult"></p>
+
+  <script>
+    function getGreaterNumber(num1, num2) {
+      return (num1 > num2) ? num1 : num2;
+    }
+    function findGreater() {
+      const n1 = Number(document.getElementById("num1").value);
+      const n2 = Number(document.getElementById("num2").value);
+      if (isNaN(n1) || isNaN(n2)) {
+        document.getElementById("greaterResult").textContent = "Please enter valid numbers.";
+      } else {
+        const greater = getGreaterNumber(n1, n2);
+        document.getElementById("greaterResult").textContent = "Greater number is: " + greater;
+      }
+    }
+
+    const factorial = function(n) {
+      if (n < 0) return "Factorial not defined for negative numbers";
+      let result = 1;
+      for (let i = 1; i <= n; i++) {
+        result *= i;
+      }
+      return result;
+    }
+    function calculateFactorial() {
+      const num = Number(document.getElementById("factNum").value);
+      if (isNaN(num)) {
+        document.getElementById("factorialResult").textContent = "Please enter a valid number.";
+      } else {
+        document.getElementById("factorialResult").textContent = "Factorial of " + num + " is: " + factorial(num);
+      }
+    }
+
+    const containsJavaScript = (str) => str.includes("JavaScript");
+    function checkJavaScript() {
+      const input = document.getElementById("inputString").value;
+      if (!input.trim()) {
+        document.getElementById("stringResult").textContent = "Please enter some text.";
+      } else if (containsJavaScript(input)) {
+        document.getElementById("stringResult").textContent = "The sentence contains 'JavaScript'.";
+      } else {
+        document.getElementById("stringResult").textContent = "The sentence does NOT contain 'JavaScript'.";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 10 - JSON Handling</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h1>Practical 10 - JSON Data Handling</h1>
+    
+    <h2>Task 1: Using Fetch API</h2>
+    <table id="fetchTable" border="1" cellpadding="5"></table>
+    
+    <h2>Task 2: Using jQuery</h2>
+    <table id="jqueryTable" border="1" cellpadding="5"></table>
+
+    <script>
+        var students = [
+            { id: 1, name: "Alice", marks: 85, grade: "B" },
+            { id: 2, name: "Bob", marks: 92, grade: "A" },
+            { id: 3, name: "Charlie", marks: 78, grade: "C" },
+            { id: 4, name: "Diana", marks: 95, grade: "A" }
+        ];
+
+        var blob = new Blob([JSON.stringify(students)], { type: 'application/json' });
+        var jsonUrl = URL.createObjectURL(blob);
+
+        function renderTableRows(data) {
+            return data.map(function (s) {
+                var highlight = s.marks > 90 ? " style=\"background-color:#fff3cd\"" : "";
+                return "<tr" + highlight + ">" +
+                       "<td>" + s.id + "</td>" +
+                       "<td>" + s.name + "</td>" +
+                       "<td>" + s.marks + "</td>" +
+                       "<td>" + s.grade + "</td>" +
+                       "</tr>";
+            }).join("");
+        }
+
+        // Task 1: Fetch API
+        fetch(jsonUrl)
+            .then(function (response) { return response.json(); })
+            .then(function (data) {
+                setTimeout(function () {
+                    var table = document.getElementById('fetchTable');
+                    table.innerHTML = "<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>" + renderTableRows(data);
+                }, 800);
+            })
+            .catch(function (error) { console.error('Fetch Error:', error); });
+
+        // Task 2: jQuery getJSON
+        $.getJSON(jsonUrl, function (data) {
+            var $table = $('#jqueryTable');
+            $table.append("<tr><th>ID</th><th>Name</th><th>Marks</th><th>Grade</th></tr>");
+            $table.append(renderTableRows(data));
+        }).fail(function () {
+            console.log("Error loading JSON data with jQuery.");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Tasks</title>
+    <script>
+        let inputNumbers = prompt('Enter numbers separated by commas:');
+        let numbers = inputNumbers.split(',').map(Number);
+        let evenNumbers = [];
+        
+        for (let i = 0; i < numbers.length; i++) {
+            if (numbers[i] % 2 === 0) {
+                evenNumbers.push(numbers[i]);
+            }
+        }
+        document.writeln('Task 1 - Even numbers from array: [' + evenNumbers.join(', ') + ']<br><br>');
+
+        let inputStrings = prompt('Enter strings separated by commas:');
+        let strings = inputStrings.split(',');
+        let longest = strings[0];
+        
+        for (let i = 1; i < strings.length; i++) {
+            if (strings[i].length > longest.length) {
+                longest = strings[i];
+            }
+        }
+        document.writeln('Task 2 - Longest string: "' + longest + '" (length: ' + longest.length + ')<br><br>');
+
+        let n = parseInt(prompt('Enter a number n:'));
+        let i = 1;
+        let oddNumbers = [];
+        
+        while (i <= n) {
+            if (i % 2 !== 0) {
+                oddNumbers.push(i);
+            }
+            i++;
+        }
+        document.writeln('Task 3 - Odd numbers from 1 to ' + n + ': [' + oddNumbers.join(', ') + ']<br><br>');
+
+        let maxFib = parseInt(prompt('Enter maximum value:'));
+        let fibNumbers = [];
+        let a = 0, b = 1, next;
+        
+        while (a <= maxFib) {
+            fibNumbers.push(a);
+            next = a + b;
+            a = b;
+            b = next;
+        }
+        document.writeln('Task 4 - Fibonacci numbers up to ' + maxFib + ': [' + fibNumbers.join(', ') + ']');
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

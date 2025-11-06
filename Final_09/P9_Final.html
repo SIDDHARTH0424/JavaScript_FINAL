@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storage Practicals (Student Version)</title>
+    
+    
+</head>
+<body>
+    
+
+    <div id="task1">
+
+        <label for="t1_name">Enter Name:</label>
+        <input type="text" id="t1_name" placeholder="e.g. Alex">
+        <div>
+            <button id="t1_save_local">Save to localStorage</button>
+            <button id="t1_save_session">Save to sessionStorage</button>
+            <button id="t1_load">Load</button>
+            <button id="t1_clear">Clear (both)</button>
+        </div>
+        <hr>
+        <pre id="t1_output">Output will appear here...</pre>
+        <hr>
+        <pre id="counter"></pre>
+    </div>
+
+    <div id="task2">
+
+        <div>
+            <div>
+                <label>Theme:</label>
+                <button id="toggleTheme">Toggle Theme</button>
+            </div>
+            <div>
+                <label for="fontSize">Font Size:</label>
+                <select id="fontSize">
+                    <option value="small">Small</option>
+                    <option value="medium">Medium</option>
+                    <option value="large">Large</option>
+                </select>
+            </div>
+        </div>
+        <hr>
+        <pre id="t2_output">Theme and font size status...</pre>
+    </div>
+
+    <div id="task3">
+
+        <form id="t3_form" action="#" method="GET">
+            <label for="t3_name">Name</label>
+            <input type="text" id="t3_name" name="name" placeholder="Your name">
+
+            <label for="t3_email">Email</label>
+            <input type="email" id="t3_email" name="email" placeholder="you@example.com">
+
+            <label for="t3_message">Message</label>
+            <textarea id="t3_message" name="message" placeholder="Type your message..."></textarea>
+
+            <div>
+                <button type="submit">Submit (demo)</button>
+                <button type="reset">Reset</button>
+                <button type="button" id="t3_clear_session">Clear Session Draft</button>
+            </div>
+        </form>
+        <hr>
+        <pre id="t3_output">Form status...</pre>
+    </div>
+
+    <script>
+        var t1Name = document.getElementById('t1_name');
+        var t1Out = document.getElementById('t1_output');
+        document.getElementById('t1_save_local').onclick = function () {
+            var v = t1Name.value.trim();
+            localStorage.setItem('t1_name', v);
+            t1Out.textContent = 'localStorage saved: ' + JSON.stringify(v);
+        };
+        document.getElementById('t1_save_session').onclick = function () {
+            var v = t1Name.value.trim();
+            sessionStorage.setItem('t1_name_session', v);
+            t1Out.textContent = 'sessionStorage saved: ' + JSON.stringify(v);
+        };
+        document.getElementById('t1_load').onclick = function () {
+            var a = localStorage.getItem('t1_name');
+            var b = sessionStorage.getItem('t1_name_session');
+            t1Out.textContent = 'LocalStorage: ' + JSON.stringify(a) + '\n' + 'SessionStorage: ' + JSON.stringify(b);
+        };
+        document.getElementById('t1_clear').onclick = function () {
+            localStorage.removeItem('t1_name');
+            sessionStorage.removeItem('t1_name_session');
+            t1Out.textContent = 'cleared';
+        };
+
+        var counterEl = document.getElementById('counter');
+        if (sessionStorage.getItem('visits')) {
+            var c = Number(sessionStorage.getItem('visits')) + 1;
+            sessionStorage.setItem('visits', c);
+        } else {
+            sessionStorage.setItem('visits', 1);
+        }
+        counterEl.textContent = 'You have refreshed this tab ' + sessionStorage.getItem('visits') + ' times.';
+
+        var body = document.body;
+        var toggleBtn = document.getElementById('toggleTheme');
+        var sizeSel = document.getElementById('fontSize');
+        var t2Out = document.getElementById('t2_output');
+        body.className = localStorage.getItem('theme') || 'light';
+        sizeSel.value = localStorage.getItem('fontSize') || 'medium';
+        body.style.fontSize = sizeSel.value === 'small' ? '14px' : sizeSel.value === 'large' ? '18px' : '16px';
+        t2Out.textContent = 'Theme: ' + body.className + ' | Font Size: ' + sizeSel.value;
+        toggleBtn.textContent = body.classList.contains('dark') ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+        toggleBtn.onclick = function () {
+            var next = body.classList.contains('dark') ? 'light' : 'dark';
+            body.className = next;
+            localStorage.setItem('theme', next);
+            toggleBtn.textContent = body.classList.contains('dark') ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+            t2Out.textContent = 'Theme: ' + body.className + ' | Font Size: ' + sizeSel.value;
+        };
+        sizeSel.onchange = function () {
+            localStorage.setItem('fontSize', sizeSel.value);
+            body.style.fontSize = sizeSel.value === 'small' ? '14px' : sizeSel.value === 'large' ? '18px' : '16px';
+            t2Out.textContent = 'Theme: ' + body.className + ' | Font Size: ' + sizeSel.value;
+        };
+
+        var t3Form = document.getElementById('t3_form');
+        var t3Out = document.getElementById('t3_output');
+        var fName = document.getElementById('t3_name');
+        var fEmail = document.getElementById('t3_email');
+        var fMsg = document.getElementById('t3_message');
+        fName.value = sessionStorage.getItem('t3_name') || '';
+        fEmail.value = sessionStorage.getItem('t3_email') || '';
+        fMsg.value = sessionStorage.getItem('t3_message') || '';
+        t3Out.textContent = 'draft ready';
+        fName.oninput = function () { sessionStorage.setItem('t3_name', fName.value); t3Out.textContent = 'saved'; };
+        fEmail.oninput = function () { sessionStorage.setItem('t3_email', fEmail.value); t3Out.textContent = 'saved'; };
+        fMsg.oninput = function () { sessionStorage.setItem('t3_message', fMsg.value); t3Out.textContent = 'saved'; };
+        t3Form.onsubmit = function (e) { e.preventDefault(); t3Out.textContent = 'submitted (demo)'; };
+        t3Form.onreset = function () { t3Out.textContent = 'reset'; };
+        document.getElementById('t3_clear_session').onclick = function () {
+            sessionStorage.removeItem('t3_name');
+            sessionStorage.removeItem('t3_email');
+            sessionStorage.removeItem('t3_message');
+            t3Out.textContent = 'cleared';
+        };
+    </script>
+</body>
+</html>
+
+

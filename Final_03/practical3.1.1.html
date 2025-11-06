@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // Day Check
+        var day = prompt("Enter the Day:");
+        switch (day) {
+            case "Monday":
+                console.log("Start of the week!");
+                break;
+            case "Friday":
+                console.log("Weekend starts soon!");
+                break;
+            default:
+                console.log("Midweek day.");
+        }
+
+        // Number Check
+        let number = parseInt(prompt("Enter the number:"));
+        if (number == 0) {
+            console.log("Number is zero");
+        } else if (number > 0) {
+            console.log("Number is Positive");
+        } else if (number < 0) {
+            console.log("Number is Negative");
+        }
+
+        // Traffic light
+        var color = prompt("Enter the Color:");
+        switch (color) {
+            case "Red":
+                console.log("Stop!");
+                break;
+            case "Yellow":
+                console.log("Wait!");
+                break;
+            case "Green":
+                console.log("Go!");
+                break;
+            default:
+                console.log("Invalid color");
+        }
+
+        // ATM
+        let Money = 10000;
+        let Transaction = prompt("Enter the Transaction Type (Withdraw/Deposit/Balance):");
+
+        switch (Transaction) {
+            case "Withdraw":
+                var amount = parseInt(prompt("Enter the Amount:"));
+                if (amount > Money) {
+                    console.log("Insufficient balance!");
+                } else {
+                    Money -= amount;
+                    console.log("Transaction Successful. Account Balance = " + Money);
+                }
+                break;
+
+            case "Deposit":
+                var amount = parseInt(prompt("Enter the Amount:"));
+                Money += amount;
+                console.log("Deposit Successful. Account Balance = " + Money);
+                break;
+
+            case "Balance":
+                console.log("Balance is = " + Money);
+                break;
+
+            default:
+                console.log("Invalid transaction type");
+        }
+
+         let score = parseInt(prompt("Enter sentiment score (-10 to +10):"));
+        let keyword = prompt("Enter keyword (e.g., tired, excited, confused):");
+
+        if (keyword) {
+            keyword = keyword.toLowerCase();
+        }
+
+        if (score >= 5 && keyword !== "tired") {
+            console.log("Emotion: Happy");
+        } else if (score <= -3 && keyword !== "confused") {
+            console.log("Emotion: Sad");
+        } else if (keyword === "confused") {
+            console.log("Emotion: Confused");
+        } else if (keyword === "tired") {
+            console.log("Emotion: Tired");
+        } else {
+            console.log("Emotion: Unknown");
+        }
+
+
+         let health = parseInt(prompt("Enter player's health (0-100):"));
+        let reputation = parseInt(prompt("Enter player's reputation (-50 to +50):"));
+        let item = prompt("Enter player's item :").toLowerCase();
+
+        if (health < 30 && reputation > 20) {
+            console.log("NPC: You look hurt. I'll help you.");
+        } else if (reputation < -40 && item === "magic ring") {
+            console.log("NPC: I don't trust you, but that ring is powerful...");
+        } else if (reputation < -30) {
+            console.log("NPC: You're not welcome here!");
+        } else if (item === "sword" && reputation >= 0) {
+            console.log("NPC: You seem capable. Let's team up.");
+        } else {
+            console.log("NPC: Hmm... I'm not sure about you.");
+        }
+    </script>
+</head>
+<body>
+</body>
+</html>

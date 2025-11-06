@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>The Fair Grader</title>
+  <style>
+    body { font-family: Arial,sans-serif; background:#f5f5f5; }
+    h1,h2 { text-align:left; margin-left:20px; }
+    #gradeForm, #resultsContainer { max-width:400px; margin:20px; background:#fff; padding:12px; border-radius:6px; border:1px solid #ccc; text-align:left; }
+    .student-card, .result-card { margin-bottom:10px; padding:8px; border:1px solid #ddd; border-radius:5px; background:#fafafa; }
+    .result-card.topper { border:2px solid green; background:#eaffea; }
+    label { display:block; margin:4px 0 2px 0; }
+    input,select { width:95%; margin-bottom:6px; }
+    .error-message { color:red; text-align:center; }
+    footer { text-align:left; margin:20px; color:#555; }
+  </style>
+</head>
+<body>
+  <h1>The Fair Grader Dashboard</h1>
+  <form id="gradeForm">
+    <div id="studentInputs"></div>
+    <button type="submit">Evaluate Grades</button>
+  </form>
+  <h2>Results</h2>
+  <div id="resultsContainer"></div>
+  <footer>
+    Created by Siddharth Pimpalkar | Completed on: <span id="time"></span>
+  </footer> 
+  <script>
+    const electiveSubjects = ["Science", "History", "Geography", "CS", "Art"];
+    const inputArea = document.getElementById("studentInputs");
+    // Create 3 student input blocks
+    for(let idx=0;idx<3;idx++){
+      let studentDiv=document.createElement("div");studentDiv.className="student-card";
+      studentDiv.innerHTML=`<label>Full Name:</label><input id="fullName_${idx}"><label>Reg No:</label><input type="number" id="reg_${idx}"><label>Marks 1:</label><input type="range" min="0" max="100" id="marks1_${idx}" value="0" oninput="document.getElementById('marks1val_${idx}').textContent=this.value"><span id="marks1val_${idx}">0</span><label>Marks 2:</label><input type="number" min="0" max="100" id="marks2_${idx}"><label>Elective:</label><select id="elective_${idx}"></select>`;
+      inputArea.appendChild(studentDiv);
+      let selectElem=studentDiv.querySelector(`#elective_${idx}`);
+      electiveSubjects.forEach(subj=>{let opt=document.createElement("option");opt.value=Math.floor(Math.random()*101);opt.text=`${subj} - ${opt.value}`;selectElem.appendChild(opt);});
+    }
+
+    document.getElementById("gradeForm").addEventListener("submit", function (evt) {
+      evt.preventDefault();
+      const outputDiv = document.getElementById("resultsContainer");
+      outputDiv.innerHTML = "";
+      let maxAvg = -1, maxIdx = -1;
+      for(let idx=0;idx<3;idx++){
+        let nm=document.getElementById(`fullName_${idx}`).value.trim(),reg=document.getElementById(`reg_${idx}`).value.trim(),m1=+document.getElementById(`marks1_${idx}`).value,m2=+document.getElementById(`marks2_${idx}`).value,m3=+document.getElementById(`elective_${idx}`).value;
+        if(!nm||!reg||isNaN(m1)||isNaN(m2)||isNaN(m3)||m1<0||m1>100||m2<0||m2>100||m3<0||m3>100){
+          let err=document.createElement("div");err.className="error-message";err.textContent=`Invalid input for Student ${idx+1}. Check all fields (0-100).`;outputDiv.appendChild(err);return;
+        }
+        let avg=Math.round((m1+m2+m3)/3),grade=avg>=90?"A":avg>=75?"B":avg>=50?"C":"F",remark="";
+        switch(true){case avg>=90:remark="Excellent";break;case avg>=75:remark="Good";break;case avg>=50:remark="Needs Improvement";break;default:remark="Fail";}
+        let res=document.createElement("div");res.className="result-card";res.innerHTML=`<b>${nm} (Reg: ${reg})</b><br>Marks 1: ${m1}, Marks 2: ${m2}, Elective: ${m3}<br><b>Average:</b> ${avg}<br><b>Grade:</b> ${grade}<br><b>Remark:</b> ${remark}`;outputDiv.appendChild(res);
+        if(avg>maxAvg){maxAvg=avg;maxIdx=idx;}
+      }
+      document.querySelectorAll(".result-card").forEach((card, idx) => {
+        if (idx === maxIdx) card.classList.add("topper");
+      });
+    });
+
+    document.getElementById("time").textContent = new Date().toLocaleString();
+  </script>
+</body>
+</html>

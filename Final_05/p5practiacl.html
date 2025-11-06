@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+    document.write("<h2>Task1</h2>");
+     const ages = [18, 20, 19, 22, 21];
+  ages.push(23);
+  document.write("After push: " + ages + "<br>");
+  ages.pop();
+  document.write("After pop: " + ages + "<br>");
+  document.write("Length: " + ages.length + "<br>");
+  document.write("Double: " + ages.map(x => x*2) + "<br>");
+  document.write("Cube: " + ages.map(x => x**3) + "<br>");
+
+
+
+
+
+
+
+
+
+
+    document.write("<h2>Task2</h2>");
+  const s=[
+    {id:1,name:"Amit",marks:45},
+    {id:2,name:"Priya",marks:78},
+    {id:3,name:"Ravi",marks:62},
+    {id:4,name:"Sneha",marks:90},
+    {id:5,name:"Karan",marks:33}
+  ];
+
+  document.write("<h3>Names:</h3>"+s.map(x=>x.name).join(", "));
+  document.write("<h3>Marks > 50:</h3>"+s.filter(x=>x.marks>50).map(x=>x.name+"("+x.marks+")").join(", "));
+  document.write("<h3>Average:</h3>"+(s.reduce((t,x)=>t+x.marks,0)/s.length).toFixed(2));
+  document.write("<h3>Report:</h3>");
+  s.forEach(x=>document.write("ID:"+x.id+", Name:"+x.name+", Marks:"+x.marks+"<br>"));
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // Student object
+const student = {
+  name: "Riya",
+  rollNo: 101,
+  marks: {Math: 85,Science: 90,English: 78,History: 88,Art: 92 }
+};
+const { name, rollNo, marks } = student;
+const { Math, Science, English, History, Art } = marks;
+
+const totalMarks = Math + Science + English + History + Art;
+const percentage = (totalMarks / 5).toFixed(1);
+
+const reportCard = `
+Report Card for ${name} (Roll No: ${rollNo})
+-----------------------------------
+Subjects: Math: ${Math}, Science: ${Science}, English: ${English}, History: ${History}, Art: ${Art}
+Total Marks: ${totalMarks}
+Percentage: ${percentage}%
+`;
+
+console.log(reportCard);
+
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

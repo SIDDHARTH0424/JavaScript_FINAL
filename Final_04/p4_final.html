@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart Fitness Tracker Prototype</title>
+</head>
+<body>
+  <h2>Smart Fitness Tracker - Follow the prompts (results shown in popups)</h2>
+  <script>
+    function maxCalories(breakfast, lunch) {
+      return breakfast > lunch ? breakfast : lunch;
+    }
+
+    var stepsFactorial = function (n) {
+      if (n < 0) return "Invalid steps";
+      var fact = 1;
+      for (var i = 1; i <= n; i++) fact *= i;
+      return fact;
+    };
+
+    function checkWorkoutNote(note) {
+      return note.indexOf("Workout") !== -1;
+    }
+
+    function fitnessLocker(pin) {
+      var storedNote = "";
+      return function (enteredPin, note) {
+        if (enteredPin !== pin) {
+          return "Access Denied";
+        }
+        if (note !== undefined && note !== null) {
+          storedNote = note;
+          return "Note saved!";
+        }
+        return storedNote || "No note stored yet";
+      };
+    }
+
+    var trackerName = "SmartTracker";
+    function scopeDemo(dailySteps) {
+      var totalSteps = dailySteps;
+      if (totalSteps > 5000) {
+        var tempCalories = 200;
+        console.log("Block Scope Calories:", tempCalories);
+      }
+      console.log("Function Scope Steps:", totalSteps);
+    }
+
+    function reverseSteps(steps) {
+      try {
+        if (isNaN(steps)) throw "Invalid input";
+        var sign = steps < 0 ? -1 : 1;
+        var reversed = parseInt(Math.abs(steps).toString().split("").reverse().join(""));
+        return sign * reversed;
+      } catch (err) {
+        return "Error: " + err;
+      }
+    }
+
+    function isFitnessPalindrome(id) {
+      var str = id.toString();
+      return str === str.split("").reverse().join("");
+    }
+
+    function isWordPalindrome(str) {
+      var clean = str.toLowerCase().replace(/[^a-z0-9]/g, "");
+      return clean === clean.split("").reverse().join("");
+    }
+
+    function calorieSqrt(cals) {
+      try {
+        if (cals < 0) throw "Negative numbers not allowed";
+        if (isNaN(cals)) throw "Invalid input";
+        return Math.sqrt(cals);
+      } catch (err) {
+        return "Error: " + err;
+      }
+    }
+
+    function isPrimeHeartRate(hr) {
+      try {
+        if (hr <= 1 || isNaN(hr)) throw "Invalid input";
+        for (var i = 2; i <= Math.sqrt(hr); i++) {
+          if (hr % i === 0) return false;
+        }
+        return true;
+      } catch (err) {
+        return "Error: " + err;
+      }
+    }
+    function menu() {
+      var choice;
+      do {
+        choice = prompt(
+          "Smart Fitness Tracker\n" +
+          "1. Compare calories of breakfast vs lunch\n" +
+          "2. Generate factorial-based fitness challenge ID\n" +
+          "3. Check if a workout note contains 'Workout'\n" +
+          "4. Store and retrieve a fitness note using a PIN\n" +
+          "5. Reverse a step count and check if it's a palindrome\n" +
+          "6. Check if a workout note is a palindrome\n" +
+          "7. Find square root of burned calories\n" +
+          "8. Check if a heart rate value is prime\n" +
+          "0. Exit\n\n" +
+          "Enter choice:"
+        );
+
+        switch (choice) {
+          case "1":
+            var b = parseInt(prompt("Enter breakfast calories:"));
+            var l = parseInt(prompt("Enter lunch calories:"));
+            alert("Higher Calories: " + maxCalories(b, l));
+            break;
+
+          case "2":
+            var steps = parseInt(prompt("Enter steps:"));
+            alert("Factorial Challenge ID: " + stepsFactorial(steps));
+            break;
+
+          case "3":
+            var note = prompt("Enter workout note:");
+            alert("Contains 'Workout'? " + checkWorkoutNote(note));
+            break;
+
+          case "4":
+            var locker = fitnessLocker("9999");
+            var pin = prompt("Enter your PIN:");
+            var saveOrGet = prompt("Type 'save' to add note or 'get' to retrieve:");
+            if (saveOrGet === "save") {
+              var newNote = prompt("Enter note to store:");
+              alert(locker(pin, newNote));
+            } else {
+              alert(locker(pin));
+            }
+            break;
+
+          case "5":
+            var s = parseInt(prompt("Enter steps to reverse:"));
+            var rev = reverseSteps(s);
+            alert("Reversed Steps: " + rev + "\nPalindrome? " + isFitnessPalindrome(rev));
+            break;
+
+          case "6":
+            var wnote = prompt("Enter note:");
+            alert("Is Palindrome? " + isWordPalindrome(wnote));
+            break;
+
+          case "7":
+            var cals = parseInt(prompt("Enter calories burned:"));
+            alert("Square Root: " + calorieSqrt(cals));
+            break;
+
+          case "8":
+            var hr = parseInt(prompt("Enter heart rate:"));
+            alert("Is Prime Heart Rate? " + isPrimeHeartRate(hr));
+            break;
+
+          case "0":
+            alert("Exiting...");
+            break;
+
+          default:
+            alert("Invalid choice.");
+        }
+      } while (choice !== "0");
+    }
+
+    menu();
+  </script>
+</body>
+</html>
